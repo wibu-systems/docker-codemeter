@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 
 test -f "${HOME}/.cm_init_lock" && exit 1
 

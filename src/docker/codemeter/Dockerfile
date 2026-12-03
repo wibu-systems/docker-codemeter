@@ -7,7 +7,7 @@ ARG CODEMETER_VERSION=9.10.8178.501
 ADD codemeter-lite_${CODEMETER_VERSION}_${TARGETARCH}.deb /cmlite.deb
 
 RUN set -eux; `
-    dpkg-deb -xv /cmlite.deb /codemeter; 
+    dpkg-deb -xv /cmlite.deb /codemeter;
 
 FROM --platform=linux/$TARGETARCH debian:stable-slim
 ARG TARGETARCH
@@ -25,7 +25,8 @@ LABEL `
     org.opencontainers.image.description="Contains all required components to use CodeMeter RunTime within a Dockerized environment"`
     com.wibu.version=${CODEMETER_VERSION}`
     com.wibu.image.version=${CM_IMAGE_VERSION}`
-    com.wibu.opensource.path="/usr/share/doc/CodeMeter/OpenSource_en.pdf"
+    com.wibu.opensource.path="/usr/share/doc/CodeMeter/OpenSource_en.pdf"`
+    com.wibu.eula.path="/usr/share/doc/codemeter/copyright"
 
 ENV DEBIAN_FRONTEND=noninteractive `
     LANG='en_US.UTF-8' `
