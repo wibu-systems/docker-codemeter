@@ -1,0 +1,40 @@
+networks:
+  cmnet:
+    driver: bridge
+
+services:
+  codemeter:
+    image: wibusystems/codemeter:v2
+    restart: unless-stopped
+    hostname: codemeter
+    healthcheck:
+      test: [ "CMD", "/healthcheck.sh" ]
+      interval: 20s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    expose:
+      - 22350
+    networks:
+      - cmnet
+
+  webadmin:
+    image: wibusystems/cmwebadmin:v1
+    restart: unless-stopped
+    depends_on:
+      codemeter:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "/healthcheck.sh" ]
+      interval: 1m
+      timeout: 5s
+      retries: 5
+      start_period: 3s
+    environment:
+      CODEMETER_HOST: "codemeter"
+      CM_WEBADMIN_CONTAINER: 1
+    networks:
+      - cmnet
+    ports:
+      - "22222:22352"
+      - "33333:22353"

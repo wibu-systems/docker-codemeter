@@ -1,0 +1,12 @@
+services:
+  codemeter:
+    build:
+      context: ./codemeter
+      dockerfile: Dockerfile
+    image: wibusystems/codemeter:v2.0-dev
+
+  webadmin:
+    build:
+      context: ./webadmin
+      dockerfile: Dockerfile
+    image: wibusystems/cmwebadmin:v1-dev
